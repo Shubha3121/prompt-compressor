@@ -1,0 +1,18 @@
+# Local configuration with API keys (never commit secrets)
+config.yaml
+.env
+
+# Python byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,3 @@
+Summarize the key events in this report in two concise sentences.
+
+Artificial intelligence research has advanced significantly over the past decade, transforming industries from healthcare diagnostics to automated transportation. Modern natural language processing models can now comprehend context, generate fluent responses, and synthesize large volumes of text in seconds. However, these large foundation models demand substantial computational power and inference bandwidth, leading to high infrastructure costs. As context windows expand to millions of tokens, optimizing input prompts through semantic compression becomes essential for reducing latency and API expenditure without degrading accuracy.

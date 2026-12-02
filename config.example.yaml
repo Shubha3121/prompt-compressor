@@ -1,0 +1,32 @@
+# ============================================================
+# Semantically Preserving Prompt Compression — Configuration
+# Copy this file to config.yaml and paste your API key.
+# ============================================================
+
+# OpenAI-compatible API settings (configured for Gemini OpenAI-compatible endpoint)
+openai:
+  api_key: "YOUR_API_KEY_HERE"           # Paste your Gemini API key here
+  model: "gemini-3.5-flash-lite"         # Fast, active lite model with high availability
+  base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  temperature: 0.0                       # Deterministic output for eval
+  max_tokens: 150                        # Concise answers that fit on screen
+
+# Compression settings
+compression:
+  target_ratio: 0.3                      # Remove ~30% of context tokens
+  strategy: "SENTENCE"                   # SENTENCE | PARAGRAPH | SLIDING_WINDOW | ADAPTIVE
+  protect_instructions: true             # Never touch instruction zones
+  min_chunks: 2                          # Minimum chunks for spectral analysis
+
+# Semantic Safety Gate thresholds
+safety_gate:
+  model: "all-MiniLM-L6-v2"             # sentence-transformers model
+  similarity_threshold: 0.85            # Min cosine similarity to accept compression
+  device: "cpu"                          # Force CPU — no GPU required
+
+# Evaluation (CAVEWOMAN-inspired) settings
+evaluation:
+  output_consistency_threshold: 0.90     # Flag as "output drift" if below this
+  pricing:                               # USD per 1K tokens (gpt-4o-mini as of 2024-Q4)
+    input_per_1k: 0.000150
+    output_per_1k: 0.000600
